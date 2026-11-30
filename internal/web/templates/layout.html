@@ -36,8 +36,8 @@
 <dl class="bars">
   <dt>Memory</dt>
   <dd>
-    {{if .Memory.Cap}}<meter min="0" max="{{.Memory.Cap}}" value="{{.Memory.Total}}"></meter>{{end}}
-    <span>{{bytes .Memory.Total}}{{if .Memory.Cap}} of {{bytes .Memory.Cap}} ({{pct .Memory.Total .Memory.Cap}}%){{end}}</span>
+    {{if .Memory.Cap}}<meter min="0" max="{{.Memory.Cap}}" value="{{.Memory.Shown}}"></meter>{{end}}
+    <span>{{bytes .Memory.Shown}}{{if .Memory.Cap}} of {{bytes .Memory.Cap}} ({{pct .Memory.Shown .Memory.Cap}}%){{end}}</span>
   </dd>
   <dt>Heap</dt>
   <dd><span>{{bytes .Memory.Heap}}, next GC at {{bytes .Memory.NextGC}}</span></dd>

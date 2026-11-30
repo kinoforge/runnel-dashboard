@@ -26,11 +26,21 @@ type Memory struct {
 	NextGC    int64 `json:"next_gc_bytes"`
 	Limit     int64 `json:"limit_bytes"`
 	Container int64 `json:"container_limit_bytes"`
+	Used      int64 `json:"container_used_bytes"`
 	GCCycles  int64 `json:"gc_cycles"`
+}
+
+func (m Memory) Shown() int64 {
+	if m.Used > 0 && m.Container > 0 {
+		return m.Used
+	}
+	return m.Total
 }
 
 func (m Memory) Cap() int64 {
 	switch {
+	case m.Used > 0 && m.Container > 0:
+		return m.Container
 	case m.Limit > 0:
 		return m.Limit
 	case m.Container > 0:
