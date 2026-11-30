@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.0.3-beta.5] - 2026-11-30
+
+### Changed
+
+- The memory bar shows the container's memory use against its limit when the server reports it (Runnel 0.0.4-beta.4 or later). Before, it compared the Go runtime's mapped memory with `GOMEMLIMIT`, which could show the server as nearly full when it was not.
+
 ## [0.0.3-beta.4] - 2026-11-21
 
 ### Added
@@ -55,7 +61,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Each Runnel instance is one connection URL, such as `https://admin:${PASSWORD}@host:8700?ca=ca.pem`, with optional client certificates.
 - Images at `ghcr.io/kinoforge/runnel-dashboard`. Needs Runnel 0.0.3-beta.1 or newer.
 
-[Unreleased]: https://github.com/kinoforge/runnel-dashboard/compare/v0.0.3-beta.4...HEAD
+[Unreleased]: https://github.com/kinoforge/runnel-dashboard/compare/v0.0.3-beta.5...HEAD
+[0.0.3-beta.5]: https://github.com/kinoforge/runnel-dashboard/compare/v0.0.3-beta.4...v0.0.3-beta.5
 [0.0.3-beta.4]: https://github.com/kinoforge/runnel-dashboard/compare/v0.0.3-beta.3...v0.0.3-beta.4
 [0.0.3-beta.3]: https://github.com/kinoforge/runnel-dashboard/compare/v0.0.3-beta.2...v0.0.3-beta.3
 [0.0.3-beta.2]: https://github.com/kinoforge/runnel-dashboard/compare/v0.0.3-beta.1...v0.0.3-beta.2
